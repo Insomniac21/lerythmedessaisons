@@ -93,6 +93,16 @@ h3{font-size:1.65rem}
 .site-footer{background:var(--sage-d);color:#f6efdc;text-align:center;padding:2rem 0}
 .site-footer img{margin:0 auto .6rem;border-radius:50%}
 .site-footer a{color:var(--wheat)}
+.site-footer p{margin:.15rem 0 0}
+.footer-social,.social-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.65rem}
+.footer-social{margin:0 0 .85rem}
+.footer-social a,.social-links a{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;text-decoration:none;border-radius:999px;line-height:1.2}
+.footer-social a{color:var(--cream);border:1.5px solid var(--wheat);padding:.42rem .9rem}
+.footer-social a:hover,.footer-social a:focus-visible{background:var(--wheat);color:var(--sage-d)}
+.social-links{margin:1.35rem 0 .2rem}
+.social-links a{color:var(--sage-d);background:#fffdf7;border:1.5px solid var(--wheat);padding:.5rem .95rem}
+.social-links a:hover,.social-links a:focus-visible{background:var(--sage-d);color:var(--cream);border-color:var(--sage-d)}
+.social-icon{width:1.05rem;height:1.05rem;display:block;fill:currentColor;flex:none}
 @media (max-width:599px){.hero img{aspect-ratio:4/3}}
 @media (min-width:1280px){.hero img{max-height:78vh}}
 .cards-2{grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto}

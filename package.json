@@ -2,6 +2,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test outils/test-journal.mjs"
+    "test": "node --test outils/test-journal.mjs outils/test-site.mjs",
+    "videos": "node outils/sync-youtube.mjs",
+    "produits": "node outils/generer-produits.mjs"
   }
 }

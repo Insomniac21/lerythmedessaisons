@@ -174,11 +174,10 @@ function page({ title, description, canonicalPath, imagePath, main, sectionId = 
     <nav id="menu" aria-label="Navigation principale">
       <a href="../index.html#a-propos">À propos</a>
       <a href="../index.html#animaux">Nos animaux</a>
-      <a href="../cailles/index.html">Nos cailles</a>
       <a href="${journalHref}"${journalCurrent}>Le journal</a>
       <a href="${carnetHref}"${carnetCurrent}>Le carnet</a>
       <a href="../index.html#videos">Vidéos</a>
-      <a href="../index.html#produits">Produits</a>
+      <a href="../produits/index.html">Produits</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </div>

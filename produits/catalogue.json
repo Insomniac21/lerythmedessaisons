@@ -1,0 +1,60 @@
+{
+  "produits": [
+    {
+      "slug": "oeufs-de-caille",
+      "nom": "Œufs de caille frais",
+      "officiel": true,
+      "kicker": "Produit officiel",
+      "resume": "Ramassés chaque jour, petits et délicats.",
+      "prixCarte": "12 œufs pour 4 $",
+      "texte": [
+        "Le premier produit officiel de la fermette Le Rythme des Saisons.",
+        "On les réserve selon la saison, puis on confirme ensemble la cueillette ou la livraison."
+      ],
+      "faits": [
+        {
+          "label": "Format et prix",
+          "valeur": "Paquets de 12 œufs pour 4 $"
+        },
+        {
+          "label": "Cueillette et livraison",
+          "valeur": "Cueillette près de Saint-Jean-sur-Richelieu et livraison possible à Saint-Jean-sur-Richelieu"
+        },
+        {
+          "label": "Paiement",
+          "valeur": "Comptant ou virement Interac"
+        }
+      ],
+      "sujet": "Œufs de caille",
+      "bouton": "Réserver des œufs"
+    },
+    {
+      "slug": "cailleteaux",
+      "nom": "Cailleteaux",
+      "officiel": false,
+      "kicker": "Bientôt",
+      "resume": "Jeunes cailles japonaises élevées avec soin, pour un prochain foyer.",
+      "texte": [
+        "Les cailleteaux ne sont pas encore un produit officiel de la fermette.",
+        "Écrivez à la fermette Le Rythme des Saisons pour en parler. On répond selon la saison."
+      ],
+      "faits": [],
+      "sujet": "Cailleteaux",
+      "bouton": "Poser une question"
+    },
+    {
+      "slug": "cailles-adultes",
+      "nom": "Cailles adultes et mâles",
+      "officiel": false,
+      "kicker": "Bientôt",
+      "resume": "Pour compléter un élevage ou démarrer un petit groupe, plus tard.",
+      "texte": [
+        "Les cailles adultes et les mâles ne sont pas encore offerts.",
+        "Écrivez à la fermette Le Rythme des Saisons pour en parler. On répond selon la saison."
+      ],
+      "faits": [],
+      "sujet": "Cailles adultes / mâles",
+      "bouton": "Poser une question"
+    }
+  ]
+}

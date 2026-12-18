@@ -191,8 +191,14 @@ test("les pages publiques ne demandent ni nom de famille, ni école, ni endroit"
   assert.match(article, /Écrit par Zackary/);
   assert.match(article, /src="\.\.\/assets\/articles\/2026-11-21-les-cailles\.jpg"/);
   assert.ok(list.indexOf("Plus tard") < list.indexOf("Plus tôt"));
-  assert.equal(read("articles/index.html"), renderListPage(journal.articles));
+  const fil = JSON.parse(read("videos/fil.json"));
+  assert.equal(read("articles/index.html"), renderListPage(journal.articles, "zackary", fil.videos));
+  assert.match(read("articles/index.html"), /id="chaine"/);
+  assert.match(read("articles/index.html"), /Vidéos réalisées par Zackary/);
+  assert.match(read("articles/auteur.html"), /La chaîne YouTube de Zackary/);
   assert.match(renderListPage([]), /Pas encore d'histoire ici/);
+  assert.match(renderListPage([]), /id="chaine"/);
+  assert.doesNotMatch(renderListPage([], "carnet"), /id="chaine"/);
   const articlePages = new Set(journal.articles.map((entry) => join("articles", `${entry.slug}.html`)));
   const writingPage = join("ecrire", "index.html");
   for (const entry of journal.articles) {
@@ -388,6 +394,30 @@ test("huit mauvais mots, puis il faut attendre", async () => {
     ip: "198.51.100.4",
   }), env);
   assert.equal(locked.status, 429);
+});
+
+test("publier un article garde les vidéos déjà affichées pour Zackary", async () => {
+  const fil = JSON.parse(read("videos/fil.json"));
+  const previous = renderListPage([], "zackary", fil.videos);
+  const github = createMemoryGitHub({
+    "articles/journal.json": '{"articles":[]}\n',
+    "articles/index.html": previous,
+  });
+  const handle = createHandler({ github, now: () => new Date("2026-12-18T15:00:00Z") });
+  const env = testEnv(createMemoryKv());
+  const token = await login(handle, env, "203.0.113.77");
+  const published = await handle(request("/api/publish", {
+    method: "POST",
+    token,
+    json: { title: "Le foin du soir", body: "Les cochons d'Inde ont encore faim." },
+  }), env);
+  assert.equal(published.status, 200);
+  const index = github.files.get("articles/index.html");
+  assert.match(index, /Le foin du soir/);
+  assert.match(index, /id="chaine"/);
+  assert.match(index, /Vidéos réalisées par Zackary/);
+  for (const video of fil.videos) assert.match(index, new RegExp(video.id));
+  assert.doesNotMatch(index, /Première vidéo à venir/);
 });
 
 test("publier, corriger et retirer un article", async () => {
@@ -809,6 +839,7 @@ test("le carnet de Marc-André est à part, et Zackary n'y touche pas", async ()
   assert.doesNotMatch(page, /Saint-Jean|école|ecole|adresse|nom de famille/i);
   assertBeaconOnce(page, "carnet publié");
   assert.match(github.files.get("carnet/index.html"), /L'auteur : Marc-André/);
+  assert.doesNotMatch(github.files.get("carnet/index.html"), /id="chaine"|La chaîne YouTube de Zackary/);
   assert.equal(github.files.has(`articles/${created.slug}.html`), false);
 
   const zackary = await login(handle, env, "203.0.113.41");

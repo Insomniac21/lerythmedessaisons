@@ -10,6 +10,7 @@ import {
   serializeArticleData,
   serializeJournal,
 } from "../../../ecrire/generer.js";
+import { preserveVideoGrid } from "../../youtube.js";
 
 function fail(name) {
   const error = new Error(name);
@@ -51,12 +52,19 @@ function entryFrom(article) {
   };
 }
 
-function filesFor(section, articles, article) {
+async function listPage(github, section, articles) {
+  const rendered = renderListPage(articles, section.id);
+  if (section.id !== "zackary") return rendered;
+  const previous = await github.readText(`${section.dir}/index.html`);
+  return previous ? preserveVideoGrid(previous, rendered) : rendered;
+}
+
+function filesFor(section, articles, article, indexHtml) {
   const files = {
     [`${section.dir}/${article.slug}.html`]: { text: renderArticlePage(article, section.id) },
     [`${section.dir}/data/${article.slug}.json`]: { text: serializeArticleData(article) },
     [`${section.dir}/journal.json`]: { text: serializeJournal(articles) },
-    [`${section.dir}/index.html`]: { text: renderListPage(articles, section.id) },
+    [`${section.dir}/index.html`]: { text: indexHtml },
   };
   for (const filePath of Object.keys(files)) assertWritable(filePath);
   return files;
@@ -106,7 +114,7 @@ export async function publishArticle(github, input, now = new Date(), sectionId 
     ...articles.filter((item) => item.slug !== slug).map(entryFrom),
     entryFrom(article),
   ];
-  const files = filesFor(section, nextArticles, article);
+  const files = filesFor(section, nextArticles, article, await listPage(github, section, nextArticles));
   if (input.imageBytes) {
     assertWritable(image);
     files[image] = { bytes: input.imageBytes };
@@ -143,7 +151,7 @@ export async function deleteArticle(github, slug, sectionId = "zackary") {
     message: commitMessage(section, "delete", title),
     files: {
       [`${section.dir}/journal.json`]: { text: serializeJournal(remaining) },
-      [`${section.dir}/index.html`]: { text: renderListPage(remaining, section.id) },
+      [`${section.dir}/index.html`]: { text: await listPage(github, section, remaining) },
     },
     deletes,
   });

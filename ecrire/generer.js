@@ -1,3 +1,5 @@
+import { renderChaineZackary } from "../outils/youtube.js";
+
 const ORIGIN = "https://lerythmedessaisons.ca";
 const SLUG_SRC = "[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*";
 
@@ -235,7 +237,7 @@ ${textToParagraphs(article.body)}
   });
 }
 
-export function renderListPage(articles, sectionId = "zackary") {
+export function renderListPage(articles, sectionId = "zackary", videos = null) {
   const section = sectionProfile(sectionId);
   const sorted = [...articles].sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
   const cards = sorted.length
@@ -262,13 +264,13 @@ ${sorted.map((article) => {
       <h1>${section.listTitle || section.journalName}</h1>
       <p class="lead">${section.lead}</p>
       <p class="center">${section.blurb}</p>
-      <p class="center"><a href="auteur.html">${section.authorLink}</a></p>
+      <p class="center"><a href="auteur.html">${section.authorLink}</a></p>${section.id === "zackary" ? `\n      <p class="center"><a href="#chaine">La chaîne YouTube de Zackary</a></p>` : ""}
     </div>
     <div class="wrap">
 ${cards}
       <p class="center journal-write"><a class="btn btn-ghost" href="../ecrire/">${section.write}</a></p>
     </div>
-  </section>`;
+  </section>${section.id === "zackary" ? `\n${renderChaineZackary(videos)}` : ""}`;
   return page({
     title: section.pageTitle,
     description: section.description,

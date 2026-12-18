@@ -113,6 +113,51 @@ export function applyVideoGrid(html, videos) {
   return replaceMarked(html, VIDEO_START, VIDEO_END, renderVideoGrid(videos));
 }
 
+const YOUTUBE_ICON = `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`;
+
+export function renderChaineZackary(videos = null) {
+  const cards = renderVideoGrid(videos);
+  return `  <section id="chaine" class="section section-alt chaine-zackary">
+    <div class="wrap narrow">
+      <h2>La chaîne YouTube de Zackary</h2>
+      <p class="journal-byline video-credit"><a href="auteur.html"><img src="../assets/zackary-avatar.jpg" alt="" width="40" height="40"><span>Vidéos réalisées par Zackary</span></a></p>
+      <p class="center">Sur sa chaîne <a href="${CHAINE_YOUTUBE.url}" target="_blank" rel="noopener">${escapeHtml(CHAINE_YOUTUBE.nom)}</a>, Zackary filme la fermette au fil des saisons.</p>
+      <p class="center"><a class="btn btn-youtube" href="${CHAINE_YOUTUBE.abonnement}" target="_blank" rel="noopener">
+        ${YOUTUBE_ICON}
+        S'abonner à la chaîne</a></p>
+    </div>
+    <div class="wrap">
+      <!-- Cartes tenues à jour par outils/sync-youtube.mjs, à partir du fil public de la chaîne. -->
+      <div class="video-grid" id="liste-videos-zackary">
+        <!-- youtube:debut -->
+${cards}
+        <!-- youtube:fin -->
+      </div>
+    </div>
+  </section>`;
+}
+
+export function applyChainePage(html, videos, options = {}) {
+  const source = String(html);
+  const at = source.indexOf(VIDEO_START);
+  const to = source.indexOf(VIDEO_END);
+  if (at >= 0 && to > at) return applyVideoGrid(source, videos);
+  if (!options.insert) throw new Error(VIDEO_START);
+  const main = source.lastIndexOf("</main>");
+  if (main < 0) throw new Error("main");
+  return `${source.slice(0, main)}${renderChaineZackary(videos)}\n${source.slice(main)}`;
+}
+
+export function preserveVideoGrid(previousHtml, nextHtml) {
+  if (!previousHtml || !nextHtml) return nextHtml;
+  const prevAt = previousHtml.indexOf(VIDEO_START);
+  const prevTo = previousHtml.indexOf(VIDEO_END);
+  const nextAt = nextHtml.indexOf(VIDEO_START);
+  const nextTo = nextHtml.indexOf(VIDEO_END);
+  if (prevAt < 0 || prevTo < prevAt || nextAt < 0 || nextTo < nextAt) return nextHtml;
+  return `${nextHtml.slice(0, nextAt)}${previousHtml.slice(prevAt, prevTo + VIDEO_END.length)}${nextHtml.slice(nextTo + VIDEO_END.length)}`;
+}
+
 export function serializeFil(videos) {
   return `${JSON.stringify({ channelId: CHAINE_YOUTUBE.id, videos }, null, 2)}\n`;
 }

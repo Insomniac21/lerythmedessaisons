@@ -53,7 +53,7 @@
       <p class="tagline">La vie à la fermette, au fil des saisons</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#animaux">Découvrir nos animaux</a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@lerythmedessaisons" target="_blank" rel="noopener">La chaîne YouTube de Zackary</a>
+        <a class="btn btn-ghost" href="#videos">Voir les vidéos</a>
       </div>
     </div>
   </section>
@@ -102,19 +102,20 @@
   <section id="videos" class="section">
     <div class="wrap">
       <h2>Vidéos</h2>
-      <p class="chaine-kicker">Vidéos réalisées par Zackary</p>
-      <p class="journal-byline video-credit"><a href="articles/auteur.html"><img src="assets/zackary-avatar.jpg" alt="" width="40" height="40"><span>La chaîne YouTube de Zackary</span></a></p>
-      <p class="center">Zackary filme la fermette sur <a href="https://www.youtube.com/@lerythmedessaisons" target="_blank" rel="noopener">Le Rythme des Saisons</a>. Ses histoires écrites sont dans <a href="articles/index.html#chaine">le journal de Zackary</a>.</p>
-      <p class="center"><a class="btn btn-youtube" href="https://www.youtube.com/@lerythmedessaisons?sub_confirmation=1" target="_blank" rel="noopener">
+      <!-- videos-accueil:debut -->
+      <div class="chaine-bloc chaine-bloc-fermier" id="videos-fermier">
+        <h3>Les vidéos de la fermette</h3>
+        <p class="journal-byline video-credit"><a href="carnet/auteur.html"><img src="assets/marc-andre-avatar.jpg" alt="" width="40" height="40"><span>Vidéos de Marc-André</span></a></p>
+        <p class="center">Marc-André filme la fermette sur <a href="https://www.youtube.com/@lerythmedessaisons" target="_blank" rel="noopener">Le Rythme des Saisons</a>. Ses notes sont dans <a href="carnet/index.html">le carnet du fermier</a>.</p>
+        <p class="center"><a class="btn btn-youtube" href="https://www.youtube.com/@lerythmedessaisons?sub_confirmation=1" target="_blank" rel="noopener">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
         S'abonner à la chaîne</a></p>
-      <!-- Cartes tenues à jour par outils/sync-youtube.mjs, à partir du fil public de la chaîne. -->
-      <div class="video-grid" id="liste-videos">
-        <!-- youtube:debut -->
+      <div class="video-grid" id="liste-videos-fermier">
+        <!-- youtube-fermier:debut -->
         <article class="card video-card">
           <a class="card-hit" href="https://www.youtube.com/watch?v=r2QHnhs3dnE" target="_blank" rel="noopener">
             <span class="video-thumb">
-              <img src="https://i.ytimg.com/vi/r2QHnhs3dnE/hqdefault.jpg" width="480" height="360" alt="">
+              <img src="videos/miniatures/r2QHnhs3dnE.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/r2QHnhs3dnE/hqdefault.jpg'">
             </span>
             <div class="card-body">
               <p class="journal-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
@@ -123,8 +124,94 @@
             </div>
           </a>
         </article>
-        <!-- youtube:fin -->
+        <!-- youtube-fermier:fin -->
       </div>
+      </div>
+      <div class="chaine-bloc chaine-bloc-zackary" id="videos-zackary">
+        <h3>La chaîne YouTube de Zackary</h3>
+        <p class="journal-byline video-credit"><a href="articles/auteur.html"><img src="assets/zackary-avatar.jpg" alt="" width="40" height="40"><span>Vidéos réalisées par Zackary</span></a></p>
+        <p class="center">Ces vidéos sont de Zackary, sur <a href="https://www.youtube.com/@LeRythmedesSaisons-Zackary" target="_blank" rel="noopener">Le Rythme des Saisons - Zackary</a>. Ses histoires écrites sont dans <a href="articles/index.html#chaine">le journal de Zackary</a>.</p>
+        <p class="center"><a class="btn btn-youtube" href="https://www.youtube.com/@LeRythmedesSaisons-Zackary?sub_confirmation=1" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        S'abonner à la chaîne</a></p>
+      <div class="video-grid" id="liste-videos-zackary">
+        <!-- youtube-zackary:debut -->
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/IZXy1bCdQy8" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/IZXy1bCdQy8.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IZXy1bCdQy8/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
+              <h3 class="video-title">Jour 2 des oeufs de  cailles</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/7UHU38vPzWU" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/7UHU38vPzWU.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7UHU38vPzWU/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
+              <h3 class="video-title">Jour 1 des oeufs de caille incuber</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/ac6Fp0lwJvM" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/ac6Fp0lwJvM.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ac6Fp0lwJvM/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-16">16 décembre 2026</time></p>
+              <h3 class="video-title">Les oeufs incuber</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/dMFDOTYZHf8" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/dMFDOTYZHf8.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dMFDOTYZHf8/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-15">15 décembre 2026</time></p>
+              <h3 class="video-title">Une caille blanche</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/VpXeT94kn9c" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/VpXeT94kn9c.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/VpXeT94kn9c/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-14">14 décembre 2026</time></p>
+              <h3 class="video-title">les cailletaux megent</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/shorts/9oIy1EeoIDk" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="videos/miniatures/9oIy1EeoIDk.jpg" width="480" height="360" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/9oIy1EeoIDk/hqdefault.jpg'">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-13">13 décembre 2026</time></p>
+              <h3 class="video-title">Mon cochon d&#39;inde Lion</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <!-- youtube-zackary:fin -->
+      </div>
+      </div>
+      <!-- videos-accueil:fin -->
     </div>
   </section>
 

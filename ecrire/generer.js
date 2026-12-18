@@ -1,4 +1,4 @@
-import { renderChaineZackary } from "../outils/youtube.js";
+import { CHAINE_FERMIER, CHAINE_ZACKARY, renderChaine } from "../outils/youtube.js";
 
 const ORIGIN = "https://lerythmedessaisons.ca";
 const SLUG_SRC = "[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*";
@@ -264,13 +264,15 @@ ${sorted.map((article) => {
       <h1>${section.listTitle || section.journalName}</h1>
       <p class="lead">${section.lead}</p>
       <p class="center">${section.blurb}</p>
-      <p class="center"><a href="auteur.html">${section.authorLink}</a></p>${section.id === "zackary" ? `\n      <p class="center"><a href="#chaine">La chaîne YouTube de Zackary</a></p>` : ""}
+      <p class="center"><a href="auteur.html">${section.authorLink}</a></p>
+      <p class="center"><a href="#${section.id === "carnet" ? "fermier" : "chaine"}">${section.id === "carnet" ? "Les vidéos de la fermette" : "La chaîne YouTube de Zackary"}</a></p>
     </div>
     <div class="wrap">
 ${cards}
       <p class="center journal-write"><a class="btn btn-ghost" href="../ecrire/">${section.write}</a></p>
     </div>
-  </section>${section.id === "zackary" ? `\n${renderChaineZackary(videos)}` : ""}`;
+  </section>
+${renderChaine(section.id === "carnet" ? CHAINE_FERMIER : CHAINE_ZACKARY, videos)}`;
   return page({
     title: section.pageTitle,
     description: section.description,

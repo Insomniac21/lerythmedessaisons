@@ -191,8 +191,8 @@ test("les pages publiques ne demandent ni nom de famille, ni école, ni endroit"
   assert.match(article, /Écrit par Zackary/);
   assert.match(article, /src="\.\.\/assets\/articles\/2026-11-21-les-cailles\.jpg"/);
   assert.ok(list.indexOf("Plus tard") < list.indexOf("Plus tôt"));
-  const fil = JSON.parse(read("videos/fil.json"));
-  assert.equal(read("articles/index.html"), renderListPage(journal.articles, "zackary", fil.videos));
+  const zackaryFil = JSON.parse(read("videos/zackary.json"));
+  assert.equal(read("articles/index.html"), renderListPage(journal.articles, "zackary", zackaryFil.videos));
   assert.match(read("articles/index.html"), /id="chaine"/);
   assert.match(read("articles/index.html"), /Vidéos réalisées par Zackary/);
   assert.match(read("articles/auteur.html"), /La chaîne YouTube de Zackary/);
@@ -397,7 +397,7 @@ test("huit mauvais mots, puis il faut attendre", async () => {
 });
 
 test("publier un article garde les vidéos déjà affichées pour Zackary", async () => {
-  const fil = JSON.parse(read("videos/fil.json"));
+  const fil = JSON.parse(read("videos/zackary.json"));
   const previous = renderListPage([], "zackary", fil.videos);
   const github = createMemoryGitHub({
     "articles/journal.json": '{"articles":[]}\n',
@@ -839,7 +839,10 @@ test("le carnet de Marc-André est à part, et Zackary n'y touche pas", async ()
   assert.doesNotMatch(page, /Saint-Jean|école|ecole|adresse|nom de famille/i);
   assertBeaconOnce(page, "carnet publié");
   assert.match(github.files.get("carnet/index.html"), /L'auteur : Marc-André/);
-  assert.doesNotMatch(github.files.get("carnet/index.html"), /id="chaine"|La chaîne YouTube de Zackary/);
+  assert.match(github.files.get("carnet/index.html"), /Les vidéos de la fermette/);
+  assert.match(github.files.get("carnet/index.html"), /@lerythmedessaisons/);
+  assert.match(github.files.get("carnet/index.html"), /Première vidéo à venir/);
+  assert.doesNotMatch(github.files.get("carnet/index.html"), /id="chaine"|La chaîne YouTube de Zackary|LeRythmedesSaisons-Zackary/);
   assert.equal(github.files.has(`articles/${created.slug}.html`), false);
 
   const zackary = await login(handle, env, "203.0.113.41");
@@ -892,7 +895,8 @@ test("le carnet de Marc-André est à part, et Zackary n'y touche pas", async ()
   assert.equal(github.files.has(`articles/${son.slug}.html`), false);
   assert.match(github.files.get("carnet/index.html"), /Le foin du matin/);
 
-  assert.equal(read("carnet/index.html"), renderListPage([], "carnet"));
+  const fermierFil = JSON.parse(read("videos/fermier.json"));
+  assert.equal(read("carnet/index.html"), renderListPage([], "carnet", fermierFil.videos));
   assert.match(read("carnet/index.html"), /Le carnet du fermier/);
   assert.match(read("carnet/auteur.html"), /<h1>L'auteur : Marc-André<\/h1>/);
   assert.match(read("carnet/auteur.html"), /alt="Avatar illustré de Marc-André"/);

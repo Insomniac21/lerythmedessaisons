@@ -26,10 +26,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos/fil.json index.html articles/index.html articles/auteur.html
+          git add videos/fermier.json videos/zackary.json videos/miniatures index.html articles/index.html articles/auteur.html carnet/index.html carnet/auteur.html
           if git diff --cached --quiet; then
             echo "Aucune nouvelle vidéo."
             exit 0
           fi
-          git commit -m "Mettre à jour les vidéos de la chaîne YouTube"
+          git commit -m "Mettre à jour les vidéos des deux chaînes YouTube"
           git push

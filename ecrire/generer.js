@@ -1,3 +1,4 @@
+import { renderFooter } from "../outils/pied.js";
 import { CHAINE_FERMIER, CHAINE_ZACKARY, renderChaine } from "../outils/youtube.js";
 
 const ORIGIN = "https://lerythmedessaisons.ca";
@@ -189,12 +190,7 @@ function page({ title, description, canonicalPath, imagePath, main, sectionId = 
 ${main}
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <img src="../assets/logo-256.webp" alt="" width="56" height="56" loading="lazy">
-    <p>© 2026 Le Rythme des Saisons · <a href="https://www.youtube.com/@lerythmedessaisons" target="_blank" rel="noopener">YouTube</a></p>
-  </div>
-</footer>
+${renderFooter("../assets/logo-256.webp")}
 
 <script>
   const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');

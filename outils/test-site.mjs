@@ -17,6 +17,7 @@ import {
   videosPourEcriture,
 } from "./youtube.js";
 import { renderListPage } from "../ecrire/generer.js";
+import { PAGE_FACEBOOK, facebookAnchor, renderFooter } from "./pied.js";
 
 function read(path) {
   return readFileSync(path, "utf8");
@@ -241,5 +242,35 @@ test("les pages produits suivent le catalogue et les liens internes existent", (
       const candidate = existsSync(target) ? target : join(target, "index.html");
       assert.equal(existsSync(candidate), true, `${file} → ${ref}`);
     }
+  }
+});
+
+test("la page Facebook est liée dans le pied de page et au contact", () => {
+  const lien = facebookAnchor();
+  assert.match(lien, /Suivez-nous sur Facebook/);
+  assert.match(lien, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(lien, /aria-hidden="true"/);
+  assert.equal(lien.includes(PAGE_FACEBOOK), true);
+  const footer = renderFooter("assets/logo-256.webp");
+  assert.equal(footer.includes(lien), true);
+  assert.match(footer, /https:\/\/www\.youtube\.com\/@lerythmedessaisons/);
+  assert.match(footer, /aria-label="Réseaux sociaux"/);
+  const home = read("index.html");
+  const contact = home.slice(home.indexOf('id="contact"'), home.indexOf("</main>"));
+  assert.equal(contact.includes(lien), true);
+  assert.match(contact, /https:\/\/www\.youtube\.com\/@lerythmedessaisons/);
+  assert.match(contact, /https:\/\/www\.youtube\.com\/@LeRythmedesSaisons-Zackary/);
+  assert.match(contact, /formspree\.io\/f\/xeagrqjz/);
+  assert.equal(home.includes(renderFooter("assets/logo-256.webp")), true);
+  assert.match(read("styles.css"), /\.footer-social a\{[^}]*color:var\(--cream\)/);
+  assert.match(read("styles.css"), /\.social-links a\{[^}]*color:var\(--sage-d\)/);
+  for (const file of htmlFiles(".")) {
+    const html = read(file);
+    const logo = html.includes('src="assets/logo-256.webp" alt="" width="56"')
+      ? "assets/logo-256.webp"
+      : "../assets/logo-256.webp";
+    assert.equal(html.includes(renderFooter(logo)), true, file);
+    assert.equal(html.includes(PAGE_FACEBOOK), true, file);
+    assert.match(html, /https:\/\/www\.youtube\.com\/@lerythmedessaisons/, file);
   }
 });

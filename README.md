@@ -12,11 +12,13 @@ Le site est publié avec GitHub Pages, branche `master`, dossier `/`, sur le dom
 - `styles.css` — la mise en page
 - `assets/` — images et icônes
 - `produits/` — les fiches produits (`catalogue.json` est la source)
-- `videos/fil.json` — les dernières vidéos de la chaîne
+- `videos/fermier.json` — les dernières vidéos de Marc-André (`@lerythmedessaisons`)
+- `videos/zackary.json` — les dernières vidéos de Zackary (`@LeRythmedesSaisons-Zackary`)
+- `videos/miniatures/` — copies locales des miniatures, pour qu’elles s’affichent même si le navigateur bloque YouTube
 - `articles/` — le journal de Zackary (liste, articles, `journal.json`)
 - `ecrire/` — la page où Zackary écrit
 - `outils/worker/` — le petit service qui vérifie le mot secret et publie
-- `outils/sync-youtube.mjs` — lit le fil public YouTube et met à jour l’accueil, le journal de Zackary et sa page d’auteur
+- `outils/sync-youtube.mjs` — lit les deux fils publics YouTube et met à jour l’accueil, le carnet du fermier et le journal de Zackary
 - `outils/generer-produits.mjs` — réécrit les pages produits à partir du catalogue
 - `favicon.ico` — icône du site
 - `CNAME` — domaine personnalisé
@@ -24,9 +26,14 @@ Le site est publié avec GitHub Pages, branche `master`, dossier `/`, sur le dom
 
 ## Vidéos
 
-La chaîne [Le Rythme des Saisons](https://www.youtube.com/@lerythmedessaisons) est la chaîne YouTube de Zackary. Les vidéos sont réalisées par lui. On les voit à l’accueil (section Vidéos, avec un lien vers son journal), dans le journal de Zackary et sur sa page d’auteur. Aucune clé et aucun secret : le fil public YouTube suffit.
+Deux chaînes, tenues à jour toutes les deux sans clé et sans secret : le fil public YouTube suffit.
 
-Une tâche GitHub Actions tourne une fois par jour. S’il y a du nouveau, elle enregistre `videos/fil.json` et les cartes dans `index.html`, `articles/index.html` et `articles/auteur.html`. On peut aussi la lancer à la main : Actions → Mettre à jour les vidéos YouTube → Run workflow.
+- [Le Rythme des Saisons](https://www.youtube.com/@lerythmedessaisons) est la chaîne de Marc-André, le fermier. Ses vidéos sont sur l’accueil et dans le carnet du fermier.
+- [Le Rythme des Saisons - Zackary](https://www.youtube.com/@LeRythmedesSaisons-Zackary) est la chaîne de Zackary. Ses vidéos sont sur l’accueil, dans son journal et sur sa page d’auteur.
+
+Les miniatures sont copiées dans `videos/miniatures/`. Une image servie directement par YouTube (`i.ytimg.com`) est souvent bloquée par un filtre publicitaire, et la carte reste alors noire avec une icône cassée.
+
+Une tâche GitHub Actions tourne une fois par jour. S’il y a du nouveau, elle enregistre `videos/fermier.json`, `videos/zackary.json`, les miniatures, et les cartes dans `index.html`, `carnet/index.html`, `carnet/auteur.html`, `articles/index.html` et `articles/auteur.html`. On peut aussi la lancer à la main : Actions → Mettre à jour les vidéos YouTube → Run workflow.
 
 ```bash
 node outils/sync-youtube.mjs

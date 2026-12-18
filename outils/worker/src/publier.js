@@ -54,7 +54,6 @@ function entryFrom(article) {
 
 async function listPage(github, section, articles) {
   const rendered = renderListPage(articles, section.id);
-  if (section.id !== "zackary") return rendered;
   const previous = await github.readText(`${section.dir}/index.html`);
   return previous ? preserveVideoGrid(previous, rendered) : rendered;
 }

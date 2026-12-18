@@ -5,12 +5,16 @@ import test from "node:test";
 import { loadCatalogue, renderCataloguePage, renderProductPage, applyProduits } from "./produits.js";
 import {
   CHAINE_YOUTUBE,
+  applyChainePage,
   applyVideoGrid,
   dateVideo,
   parseYoutubeFeed,
+  preserveVideoGrid,
+  renderChaineZackary,
   renderVideoGrid,
   videosPourEcriture,
 } from "./youtube.js";
+import { renderListPage } from "../ecrire/generer.js";
 
 function read(path) {
   return readFileSync(path, "utf8");
@@ -85,8 +89,12 @@ test("le fil YouTube devient des cartes, avec un repli si le fil est vide", () =
   const workflow = read(".github/workflows/youtube.yml");
   assert.match(workflow, /sync-youtube\.mjs/);
   assert.match(workflow, /contents: write/);
+  assert.match(workflow, /articles\/index\.html/);
+  assert.match(workflow, /articles\/auteur\.html/);
   assert.doesNotMatch(workflow, /secrets\./);
   assert.equal(CHAINE_YOUTUBE.flux.includes(CHAINE_YOUTUBE.id), true);
+  assert.match(read("outils/sync-youtube.mjs"), /articles", "index.html"/);
+  assert.match(read("outils/sync-youtube.mjs"), /articles", "auteur.html"/);
 });
 
 test("les pages produits suivent le catalogue et les liens internes existent", () => {
@@ -102,9 +110,40 @@ test("les pages produits suivent le catalogue et les liens internes existent", (
   const fil = JSON.parse(read("videos/fil.json"));
   assert.equal(fil.channelId, CHAINE_YOUTUBE.id);
   assert.equal(applyVideoGrid(home, fil.videos), home);
+  assert.equal(applyChainePage(home, fil.videos), home);
+  const videos = home.slice(home.indexOf('id="videos"'), home.indexOf("<!-- 5. PRODUITS"));
+  assert.match(videos, /Vidéos réalisées par Zackary/);
+  assert.match(videos, /La chaîne YouTube de Zackary/);
+  assert.match(videos, /href="articles\/auteur\.html"/);
+  assert.match(videos, /href="articles\/index\.html#chaine"/);
+  assert.match(videos, /sub_confirmation=1/);
+  assert.match(home, /La chaîne YouTube de Zackary/);
+  const chaine = renderChaineZackary(fil.videos);
+  const journal = read("articles/index.html");
+  const author = read("articles/auteur.html");
+  assert.equal(journal.includes(chaine), true);
+  assert.equal(author.includes(chaine), true);
+  assert.equal(applyChainePage(journal, fil.videos, { insert: true }), journal);
+  assert.equal(applyChainePage(author, fil.videos, { insert: true }), author);
+  assert.match(chaine, /Vidéos réalisées par Zackary/);
+  assert.match(chaine, /La chaîne YouTube de Zackary/);
+  assert.match(chaine, /S'abonner à la chaîne/);
+  const stripped = journal.replace(/\n {2}<section id="chaine"[\s\S]*?<\/section>/, "");
+  assert.equal(stripped.includes("youtube:debut"), false);
+  const healed = applyChainePage(stripped, fil.videos, { insert: true });
+  assert.equal(healed.includes(chaine), true);
+  assert.equal((healed.match(/id="chaine"/g) || []).length, 1);
+  const placeholders = renderListPage(JSON.parse(read("articles/journal.json")).articles);
+  assert.match(placeholders, /Première vidéo à venir/);
+  assert.equal(preserveVideoGrid(journal, placeholders), journal);
+  assert.equal(preserveVideoGrid("sans balise", placeholders), placeholders);
   if (fil.videos.length > 0) {
     assert.doesNotMatch(home, /Première vidéo à venir/);
-    for (const video of fil.videos) assert.match(home, new RegExp(video.id));
+    for (const video of fil.videos) {
+      assert.match(home, new RegExp(video.id));
+      assert.match(journal, new RegExp(video.id));
+      assert.match(author, new RegExp(video.id));
+    }
   }
 
   const eggs = read("produits/oeufs-de-caille.html");

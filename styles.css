@@ -45,6 +45,8 @@ h3{font-size:1.65rem}
 .card{background:#fffdf7;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(80,60,20,.08);border:1px solid #eadfc4}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream)}
 .card-body{padding:1.2rem 1.4rem 1.5rem}
+.chaine-kicker{margin:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--rust-d)}
+.video-credit{margin-top:.35rem}
 .video-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:2rem}
 .video-slot{aspect-ratio:16/9;border-radius:14px;overflow:hidden;display:grid;place-items:center;border:2px dashed var(--wheat);background:linear-gradient(135deg,#fffdf7,var(--cream2));color:var(--sage-d);font-family:var(--serif);font-style:italic;font-size:1.3rem;padding:1rem;text-align:center}
 .video-card{width:100%;justify-self:center}

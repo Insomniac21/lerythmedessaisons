@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   CHAINE_YOUTUBE,
-  applyVideoGrid,
+  applyChainePage,
   parseYoutubeFeed,
   serializeFil,
   videosPourEcriture,
@@ -11,7 +11,11 @@ import {
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const jsonPath = join(root, "videos", "fil.json");
-const htmlPath = join(root, "index.html");
+const pages = [
+  { path: join(root, "index.html"), insert: false },
+  { path: join(root, "articles", "index.html"), insert: true },
+  { path: join(root, "articles", "auteur.html"), insert: true },
+];
 
 function readPrevious() {
   try {
@@ -37,8 +41,6 @@ try {
     console.error("Le fil est vide alors que le site a déjà des vidéos. Rien n'est modifié.");
     process.exit(1);
   }
-  const html = readFileSync(htmlPath, "utf8");
-  const nextHtml = applyVideoGrid(html, videos);
   const nextJson = serializeFil(videos);
   const currentJson = (() => {
     try {
@@ -48,12 +50,18 @@ try {
       throw error;
     }
   })();
-  if (nextHtml === html && nextJson === currentJson) {
+  const updates = [];
+  for (const page of pages) {
+    const html = readFileSync(page.path, "utf8");
+    const nextHtml = applyChainePage(html, videos, { insert: page.insert });
+    if (nextHtml !== html) updates.push({ path: page.path, html: nextHtml });
+  }
+  if (updates.length === 0 && nextJson === currentJson) {
     console.log(`Fil inchangé (${videos.length} vidéo${videos.length > 1 ? "s" : ""}).`);
   } else {
     mkdirSync(dirname(jsonPath), { recursive: true });
-    writeFileSync(jsonPath, nextJson);
-    writeFileSync(htmlPath, nextHtml);
+    if (nextJson !== currentJson) writeFileSync(jsonPath, nextJson);
+    for (const update of updates) writeFileSync(update.path, update.html);
     console.log(`Fil mis à jour (${videos.length} vidéo${videos.length > 1 ? "s" : ""}).`);
   }
 } catch (error) {

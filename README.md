@@ -16,7 +16,7 @@ Le site est publié avec GitHub Pages, branche `master`, dossier `/`, sur le dom
 - `articles/` — le journal de Zackary (liste, articles, `journal.json`)
 - `ecrire/` — la page où Zackary écrit
 - `outils/worker/` — le petit service qui vérifie le mot secret et publie
-- `outils/sync-youtube.mjs` — lit le fil public YouTube et met à jour l’accueil
+- `outils/sync-youtube.mjs` — lit le fil public YouTube et met à jour l’accueil, le journal de Zackary et sa page d’auteur
 - `outils/generer-produits.mjs` — réécrit les pages produits à partir du catalogue
 - `favicon.ico` — icône du site
 - `CNAME` — domaine personnalisé
@@ -24,9 +24,9 @@ Le site est publié avec GitHub Pages, branche `master`, dossier `/`, sur le dom
 
 ## Vidéos
 
-La section Vidéos de l’accueil montre les dernières vidéos de la chaîne [Le Rythme des Saisons](https://www.youtube.com/@lerythmedessaisons). Aucune clé et aucun secret : le fil public YouTube suffit.
+La chaîne [Le Rythme des Saisons](https://www.youtube.com/@lerythmedessaisons) est la chaîne YouTube de Zackary. Les vidéos sont réalisées par lui. On les voit à l’accueil (section Vidéos, avec un lien vers son journal), dans le journal de Zackary et sur sa page d’auteur. Aucune clé et aucun secret : le fil public YouTube suffit.
 
-Une tâche GitHub Actions tourne une fois par jour. S’il y a du nouveau, elle enregistre `videos/fil.json` et les cartes dans `index.html`. On peut aussi la lancer à la main : Actions → Mettre à jour les vidéos YouTube → Run workflow.
+Une tâche GitHub Actions tourne une fois par jour. S’il y a du nouveau, elle enregistre `videos/fil.json` et les cartes dans `index.html`, `articles/index.html` et `articles/auteur.html`. On peut aussi la lancer à la main : Actions → Mettre à jour les vidéos YouTube → Run workflow.
 
 ```bash
 node outils/sync-youtube.mjs

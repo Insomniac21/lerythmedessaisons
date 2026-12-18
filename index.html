@@ -33,11 +33,10 @@
     <nav id="menu" aria-label="Navigation principale">
       <a href="#a-propos">À propos</a>
       <a href="#animaux">Nos animaux</a>
-      <a href="cailles/index.html">Nos cailles</a>
       <a href="articles/index.html">Le journal</a>
       <a href="carnet/index.html">Le carnet</a>
       <a href="#videos">Vidéos</a>
-      <a href="#produits">Produits</a>
+      <a href="produits/index.html">Produits</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -64,7 +63,7 @@
     <div class="wrap narrow">
       <h2>À propos</h2>
       <p class="lead">Bienvenue dans notre petite fermette familiale, tout près de Saint-Jean-sur-Richelieu.</p>
-      <p>Ici, on élève des <a href="cailles/index.html">cailles japonaises</a> et des cochons d'Inde, avec patience et beaucoup d'attention. Chaque saison apporte son lot de surprises : des éclosions, des bébés qui grandissent, des projets faits main et de petits moments tout simples.</p>
+      <p>Ici, on élève des cailles japonaises et des cochons d'Inde, avec patience et beaucoup d'attention. Chaque saison apporte son lot de surprises : des éclosions, des bébés qui grandissent, des projets faits main et de petits moments tout simples.</p>
       <p>Notre rêve ? Une vraie fermette, un jour pas si lointain. En attendant, on partage le chemin avec vous, caméra à la main, et parfois avec <a href="articles/index.html">Zackary</a>, mon fiston, comme coéquipier.</p>
       <p class="signature">— Marc-André</p>
     </div>
@@ -85,14 +84,11 @@
       <h2>Nos animaux</h2>
       <div class="cards cards-2">
         <article class="card">
-          <a class="card-hit" href="cailles/index.html">
-            <img src="assets/cailles.webp" width="640" height="480" loading="lazy" alt="Illustration de deux cailles japonaises">
-            <div class="card-body">
-              <h3>Cailles</h3>
-              <p>Nos cailles japonaises sont petites, curieuses et bavardes. Leur chant doux rythme nos matins, et leurs œufs tachetés sont de vrais petits trésors.</p>
-              <span class="card-more">Rencontrer nos cailles →</span>
-            </div>
-          </a>
+          <img src="assets/cailles.webp" width="640" height="480" loading="lazy" alt="Illustration de deux cailles japonaises">
+          <div class="card-body">
+            <h3>Cailles</h3>
+            <p>Nos cailles japonaises sont petites, curieuses et bavardes. Leur chant doux rythme nos matins, et leurs œufs tachetés sont de vrais petits trésors.</p>
+          </div>
         </article>
         <article class="card">
           <img src="assets/cochons-inde.webp" width="640" height="480" loading="lazy" alt="Illustration de deux cochons d'Inde">
@@ -110,52 +106,68 @@
       <p class="center"><a class="btn btn-youtube" href="https://www.youtube.com/@lerythmedessaisons?sub_confirmation=1" target="_blank" rel="noopener">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
         S'abonner à la chaîne</a></p>
-      <!--
-        AJOUTER UNE VIDÉO :
-        1. Sur YouTube, ouvrez la vidéo. L'ID est la partie après "v=" (ex. youtube.com/watch?v=ABCDEFGHIJK → ABCDEFGHIJK).
-        2. Remplacez un bloc <div class="video-slot">…</div> ci-dessous par :
-           <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VOTRE_ID" title="Titre de la vidéo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-      -->
-      <div class="video-grid">
-        <div class="video-slot"><span>Première vidéo à venir</span></div>
-        <div class="video-slot"><span>Vidéo à venir</span></div>
-        <div class="video-slot"><span>Vidéo à venir</span></div>
+      <!-- Cartes tenues à jour par outils/sync-youtube.mjs, à partir du fil public de la chaîne. -->
+      <div class="video-grid" id="liste-videos">
+        <!-- youtube:debut -->
+        <article class="card video-card">
+          <a class="card-hit" href="https://www.youtube.com/watch?v=r2QHnhs3dnE" target="_blank" rel="noopener">
+            <span class="video-thumb">
+              <img src="https://i.ytimg.com/vi/r2QHnhs3dnE/hqdefault.jpg" width="480" height="360" alt="">
+            </span>
+            <div class="card-body">
+              <p class="journal-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
+              <h3 class="video-title">Une nouvelle porté de 48 oeufs !</h3>
+              <span class="card-more">Regarder la vidéo →</span>
+            </div>
+          </a>
+        </article>
+        <!-- youtube:fin -->
       </div>
     </div>
   </section>
 
-  <!-- 5. PRODUITS -->
+  <!-- 5. PRODUITS — cartes tenues à jour par outils/generer-produits.mjs -->
+  <!-- produits:debut -->
   <section id="produits" class="section section-alt">
     <div class="wrap">
       <h2>Produits</h2>
       <p class="center note">Disponibilité selon la saison, sur réservation.</p>
-      <div class="products">
-        <article class="product">
-          <h3>Œufs de caille frais</h3>
-          <p>Ramassés chaque jour, petits et délicats.</p>
-          <!-- PRIX : ajouter ici, ex. <p class="price">X $ la douzaine</p> -->
-          <!-- STRIPE (plus tard) : coller ici un lien Stripe Payment Link, ex. <a class="btn btn-primary" href="https://buy.stripe.com/...">Réserver</a> -->
+      <div class="products products-home">
+        <article class="product product-featured">
+          <a class="card-hit" href="produits/oeufs-de-caille.html">
+            <p class="product-kicker">Produit officiel</p>
+            <h3>Œufs de caille frais</h3>
+            <p class="product-price">12 œufs pour 4 $</p>
+            <p>Ramassés chaque jour, petits et délicats.</p>
+            <span class="card-more">Voir la fiche →</span>
+          </a>
         </article>
-        <article class="product">
-          <h3>Cailleteaux</h3>
-          <p>Jeunes <a href="cailles/index.html">cailles</a> japonaises élevées avec soin, prêtes pour leur nouveau foyer.</p>
-          <!-- PRIX : ajouter ici -->
-          <!-- STRIPE (plus tard) : lien Payment Link ici -->
+        <article class="product product-soon">
+          <a class="card-hit" href="produits/cailleteaux.html">
+            <p class="product-kicker">Bientôt</p>
+            <h3>Cailleteaux</h3>
+            <p>Jeunes cailles japonaises élevées avec soin, pour un prochain foyer.</p>
+            <span class="card-more">En savoir plus →</span>
+          </a>
         </article>
-        <article class="product">
-          <h3><a href="cailles/index.html">Cailles</a> adultes et mâles</h3>
-          <p>Pour compléter votre élevage ou démarrer un petit groupe.</p>
-          <!-- PRIX : ajouter ici -->
-          <!-- STRIPE (plus tard) : lien Payment Link ici -->
+        <article class="product product-soon">
+          <a class="card-hit" href="produits/cailles-adultes.html">
+            <p class="product-kicker">Bientôt</p>
+            <h3>Cailles adultes et mâles</h3>
+            <p>Pour compléter un élevage ou démarrer un petit groupe, plus tard.</p>
+            <span class="card-more">En savoir plus →</span>
+          </a>
         </article>
       </div>
       <div class="info-box">
+        <p><strong>Format et prix :</strong> paquets de 12 œufs pour 4 $.</p>
+        <p><strong>Cueillette et livraison :</strong> cueillette près de Saint-Jean-sur-Richelieu et livraison possible à Saint-Jean-sur-Richelieu.</p>
         <p><strong>Paiement :</strong> comptant ou virement Interac.</p>
-        <p><strong>Cueillette :</strong> près de Saint-Jean-sur-Richelieu (lieu précisé à la réservation).</p>
-        <p><a class="btn btn-primary" href="#contact">Réserver ou poser une question</a></p>
+        <p><a class="btn btn-primary" href="?sujet=%C5%92ufs%20de%20caille#contact">Réserver ou poser une question</a></p>
       </div>
     </div>
   </section>
+  <!-- produits:fin -->
 
   <!-- 6. CONTACT -->
   <section id="contact" class="section">
@@ -170,7 +182,12 @@
         <input id="courriel" name="email" type="email" autocomplete="email" required>
         <label for="sujet">Sujet</label>
         <select id="sujet" name="sujet">
-          <option>Œufs de caille</option><option>Cailleteaux</option><option>Cailles adultes / mâles</option><option>Autre question</option>
+          <!-- sujets:debut -->
+          <option value="Œufs de caille">Œufs de caille</option>
+          <option value="Cailleteaux">Cailleteaux</option>
+          <option value="Cailles adultes / mâles">Cailles adultes / mâles</option>
+          <option value="Autre question">Autre question</option>
+          <!-- sujets:fin -->
         </select>
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="5" required></textarea>
@@ -195,6 +212,9 @@
   const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');
   t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!o);m.classList.toggle('open',!o);});
   m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.setAttribute('aria-expanded','false');m.classList.remove('open');}));
+  const sujet = document.getElementById("sujet");
+  const voulu = new URLSearchParams(location.search).get("sujet");
+  if (sujet && voulu && [...sujet.options].some((option) => option.value === voulu)) sujet.value = voulu;
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b90ef3797f9465cb8a06733ff3b28a1"}'></script>
 </body>

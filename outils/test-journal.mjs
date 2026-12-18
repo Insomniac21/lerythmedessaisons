@@ -287,8 +287,10 @@ test("la page d'accueil, le menu et le coin d'écriture sont branchés", () => {
   assert.doesNotMatch(section, /Saint-Jean|école|ecole|adresse/i);
   assert.match(home, /href="articles\/index\.html">Le journal<\/a>/);
   assert.match(home, /href="articles\/index\.html">Zackary<\/a>/);
-  for (const file of ["cailles/index.html", "cailles/mathilda.html", "cailles/jannie.html", "cailles/ron.html"]) {
-    assert.match(read(file), /href="\.\.\/articles\/index\.html">Le journal<\/a>/);
+  assert.doesNotMatch(home, /cailles\/|Rencontrer nos cailles/);
+  for (const file of ["produits/index.html", "produits/oeufs-de-caille.html", "ecrire/index.html", "articles/index.html", "articles/auteur.html", "carnet/index.html", "carnet/auteur.html"]) {
+    assert.match(read(file), /Le journal<\/a>/, file);
+    assert.doesNotMatch(read(file), /href="[^"]*cailles\//, file);
   }
   const editor = read("ecrire/index.html");
   assert.match(editor, /noindex/);
@@ -878,8 +880,9 @@ test("le carnet de Marc-André est à part, et Zackary n'y touche pas", async ()
   assert.match(sample, /Écrit par Marc-André/);
   assert.match(sample, /href="\.\.\/carnet\/index\.html">Le carnet<\/a>|href="index\.html" aria-current="page">Le carnet<\/a>/);
   assertBeaconOnce(sample, "modèle du carnet");
-  for (const file of ["index.html", "cailles/index.html", "cailles/mathilda.html", "cailles/jannie.html", "cailles/ron.html", "ecrire/index.html", "articles/index.html", "articles/auteur.html", "carnet/index.html", "carnet/auteur.html"]) {
+  for (const file of ["index.html", "produits/index.html", "produits/oeufs-de-caille.html", "produits/cailleteaux.html", "produits/cailles-adultes.html", "ecrire/index.html", "articles/index.html", "articles/auteur.html", "carnet/index.html", "carnet/auteur.html"]) {
     assert.match(read(file), /Le carnet<\/a>/, file);
+    assert.doesNotMatch(read(file), /href="[^"]*cailles\//, file);
   }
   assert.doesNotThrow(() => assertWritable("carnet/2026-11-22-bonjour.html"));
   assert.doesNotThrow(() => assertWritable("carnet/journal.json"));

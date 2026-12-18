@@ -11,13 +11,40 @@ Le site est publié avec GitHub Pages, branche `master`, dossier `/`, sur le dom
 - `index.html` — la page d’accueil
 - `styles.css` — la mise en page
 - `assets/` — images et icônes
-- `cailles/` — les fiches des cailles
+- `produits/` — les fiches produits (`catalogue.json` est la source)
+- `videos/fil.json` — les dernières vidéos de la chaîne
 - `articles/` — le journal de Zackary (liste, articles, `journal.json`)
 - `ecrire/` — la page où Zackary écrit
 - `outils/worker/` — le petit service qui vérifie le mot secret et publie
+- `outils/sync-youtube.mjs` — lit le fil public YouTube et met à jour l’accueil
+- `outils/generer-produits.mjs` — réécrit les pages produits à partir du catalogue
 - `favicon.ico` — icône du site
 - `CNAME` — domaine personnalisé
 - `.nojekyll` — publication sans traitement Jekyll
+
+## Vidéos
+
+La section Vidéos de l’accueil montre les dernières vidéos de la chaîne [Le Rythme des Saisons](https://www.youtube.com/@lerythmedessaisons). Aucune clé et aucun secret : le fil public YouTube suffit.
+
+Une tâche GitHub Actions tourne une fois par jour. S’il y a du nouveau, elle enregistre `videos/fil.json` et les cartes dans `index.html`. On peut aussi la lancer à la main : Actions → Mettre à jour les vidéos YouTube → Run workflow.
+
+```bash
+node outils/sync-youtube.mjs
+```
+
+Le dépôt est public, donc cette tâche reste dans le palier gratuit. Si `master` refuse l’écriture du robot, autoriser GitHub Actions à pousser sur `master` (Settings → Rules), ou lancer la commande ci-dessus et enregistrer les fichiers à la main. Tant que le robot ne pousse pas, le site garde la dernière liste enregistrée. S’il n’y a aucune vidéo, trois cases « à venir » restent à la place.
+
+## Produits
+
+Le premier produit officiel est les œufs de caille frais : paquets de 12 œufs pour 4 $, cueillette près de Saint-Jean-sur-Richelieu et livraison possible à Saint-Jean-sur-Richelieu, paiement comptant ou virement Interac. Les autres fiches restent marquées « Bientôt » tant que `"officiel"` n’est pas `true`. Les fiches parlent de la fermette, pas d’une personne.
+
+Pour ajouter un produit, modifier `produits/catalogue.json`, puis :
+
+```bash
+node outils/generer-produits.mjs
+```
+
+Le bouton de réservation ouvre le formulaire de contact avec le sujet déjà choisi.
 
 ## Le journal de Zackary
 
